@@ -59,8 +59,8 @@ config :share, Share.Endpoint,
 - Run the following commands
 ```
 heroku create -a $YOUR_APPNAME
-heroku buildpacks:add "https://github.com/HashNuke/heroku-buildpack-elixir.git"
-heroku buildpacks:add "https://github.com/gjaldon/heroku-buildpack-phoenix-static.git"
+heroku buildpacks:add "https://github.com/HashNuke/heroku-buildpack-elixir.git" -a $YOUR_APPNAME
+heroku buildpacks:add "https://github.com/gjaldon/heroku-buildpack-phoenix-static.git" -a $YOUR_APPNAME
 heroku addons:create heroku-postgresql:hobby-dev
 heroku config:set SECRET_KEY_BASE=$(pwgen 64 1 | tr -d '\n')
 heroku config:set GUARDIAN_SECRET=$(pwgen 64 1 | tr -d '\n')
@@ -78,6 +78,7 @@ heroku config:set GITHUB_SECRET=$YOUR_GITHUB_CLIENT_SECRET
 ```
 git add -u
 git commit -m "Update config"
+heroku git:remote -a $APP_NAME
 git push heroku heroku:master
 ```
 
