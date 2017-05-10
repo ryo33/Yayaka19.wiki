@@ -78,7 +78,6 @@ heroku config:set GITHUB_SECRET=$YOUR_GITHUB_CLIENT_SECRET
 ```
 git add -u
 git commit -m "Update config"
-heroku git:remote -a $APP_NAME
 git push heroku heroku:master
 ```
 
