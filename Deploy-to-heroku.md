@@ -10,7 +10,8 @@
 ```
 git clone git@github.com:ryo33/Yayaka19.git
 cd Yayaka19
-git checkout heroku
+git fetch origin heroku
+git checkout -b heroku origin/heroku
 ```
 
 2. Get client_id and client_secret from ID providers
